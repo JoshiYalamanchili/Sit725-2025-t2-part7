@@ -12,14 +12,16 @@ app.use(express.json());
 app.use(express.urlencoded({extended: false}));
 app.use('/api/cric',router);
 
-io.on('connection',(socket)=>{
-    console.log('something');
-    socket.on('disconnect', () => {
-        console.log('user disconnected');
-    });
-
+io.on('connection', (socket) => {
+        console.log('a client is connected');
+        socket.on('disconnect', () => {
+            console.log('user disconnected');
+        });
     setInterval(()=>{
+        x=parseInt(Math.random()*10);
         socket.emit('number', parseInt(Math.random()*10));
+        socket.emit('number', x);
+        console.log('Emmiting Number '+x);
     }, 1000)
 });
 
